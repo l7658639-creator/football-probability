@@ -7,7 +7,8 @@ Dixon-Coles low-score correction.
 ## What it does
 
 - 1X2 probabilities (home win / draw / away win)
-- Over/Under 2.5 goals
+- Over/Under 1.5, 2.5 and 3.5 goals
+- European handicap probabilities (home -1 / home +1)
 - Both teams to score (BTTS)
 - Five most likely scorelines
 - Optional comparison against bookmaker odds (no-vig implied
@@ -44,6 +45,14 @@ Most likely scorelines:
   2-1    8.5%
   0-0    7.8%
 ```
+
+## Tests
+
+```bash
+python -m unittest -v
+```
+
+See `CHANGELOG.md` for release notes.
 
 ## How to estimate lambda
 

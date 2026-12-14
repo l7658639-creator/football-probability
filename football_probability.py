@@ -54,6 +54,15 @@ def analyse(lam_home: float, lam_away: float, rho: float = 0.0) -> dict:
     draw = sum(m[i][i] for i in range(len(m)))
     away_win = sum(m[h][a] for h in range(len(m)) for a in range(len(m)) if h < a)
     over_25 = sum(m[h][a] for h in range(len(m)) for a in range(len(m)) if h + a > 2)
+    over_lines = {line: sum(m[h][a] for h in range(len(m)) for a in range(len(m)) if h + a > line) for line in (1.5, 2.5, 3.5)}
+    # European handicap: home team starts with the given goal advantage
+    handicaps = {}
+    for adv in (-1, 1):
+        handicaps[adv] = (
+            sum(m[h][a] for h in range(len(m)) for a in range(len(m)) if h + adv > a),
+            sum(m[h][a] for h in range(len(m)) for a in range(len(m)) if h + adv == a),
+            sum(m[h][a] for h in range(len(m)) for a in range(len(m)) if h + adv < a),
+        )
     btts = sum(m[h][a] for h in range(1, len(m)) for a in range(1, len(m)))
     scores = sorted(
         ((m[h][a], h, a) for h in range(len(m)) for a in range(len(m))),
@@ -67,6 +76,8 @@ def analyse(lam_home: float, lam_away: float, rho: float = 0.0) -> dict:
         "under_2_5": 1 - over_25,
         "btts": btts,
         "top_scores": [(h, a, p) for p, h, a in scores[:5]],
+        "over_lines": over_lines,
+        "handicaps": handicaps,
     }
 
 
@@ -101,6 +112,11 @@ def main() -> None:
     print(f"Over 2.5 : {r['over_2_5'] * 100:5.1f}%   "
           f"Under 2.5: {r['under_2_5'] * 100:5.1f}%")
     print(f"BTTS     : {r['btts'] * 100:5.1f}%")
+    for line, p in r["over_lines"].items():
+        print(f"Over {line} : {p * 100:5.1f}%   Under {line}: {(1-p) * 100:5.1f}%")
+    for adv, (hw, dr, aw) in r["handicaps"].items():
+        sign = f"+{adv}" if adv > 0 else str(adv)
+        print(f"Handicap home {sign}: win {hw*100:5.1f}%  draw {dr*100:5.1f}%  lose {aw*100:5.1f}%")
     print("Most likely scorelines:")
     for h, a, p in r["top_scores"]:
         print(f"  {h}-{a}  {p * 100:5.1f}%")
