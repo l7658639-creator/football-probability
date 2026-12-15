@@ -134,3 +134,24 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+def margin_distribution(matrix: list[list[float]]) -> dict[int, float]:
+    """Goal-margin (home minus away) probability distribution."""
+    dist: dict[int, float] = {}
+    for h, row in enumerate(matrix):
+        for a, p in enumerate(row):
+            dist[h - a] = dist.get(h - a, 0.0) + p
+    return dict(sorted(dist.items()))
+
+
+def half_time_probabilities(lam_home: float, lam_away: float,
+                            rho: float = 0.0,
+                            first_half_share: float = 0.5) -> dict[str, float]:
+    """Half-time 1X2 probabilities, splitting expected goals by half."""
+    ht = score_matrix(lam_home * first_half_share,
+                      lam_away * first_half_share, rho)
+    home = sum(ht[h][a] for h in range(len(ht)) for a in range(len(ht)) if h > a)
+    draw = sum(ht[h][h] for h in range(len(ht)))
+    away = sum(ht[h][a] for h in range(len(ht)) for a in range(len(ht)) if h < a)
+    return {"home": home, "draw": draw, "away": away}

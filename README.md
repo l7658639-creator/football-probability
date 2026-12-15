@@ -10,6 +10,8 @@ Dixon-Coles low-score correction.
 - Over/Under 1.5, 2.5 and 3.5 goals
 - European handicap probabilities (home -1 / home +1)
 - Both teams to score (BTTS)
+- Goal-margin distribution (win by 1, 2, 3+ goals)
+- Half-time 1X2 probabilities
 - Five most likely scorelines
 - Optional comparison against bookmaker odds (no-vig implied
   probabilities and the difference in percentage points)
